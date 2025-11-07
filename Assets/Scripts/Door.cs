@@ -92,4 +92,15 @@ public class Door : MonoBehaviour, IInteractable
 
         _audioSource.pitch = oldPitch; //reset pitch
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Monster"))
+        {
+            if (!isOpen && !_cantInteract)
+            {
+                Interact();
+            }
+        }
+    }
 }

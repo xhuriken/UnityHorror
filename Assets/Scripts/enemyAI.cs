@@ -36,8 +36,8 @@ public class EnemyAI : MonoBehaviour
             {
                 walking = false;
                 StopCoroutine("stayIdle");
-                //StopCoroutine("chaseRoutine");
-                //StartCoroutine("chaseRoutine");
+                StopCoroutine("chaseRoutine");
+                StartCoroutine("chaseRoutine");
                 chasing = true;
             }
         }
@@ -48,15 +48,15 @@ public class EnemyAI : MonoBehaviour
             ai.speed = chaseSpeed;
             aiAnim.ResetTrigger("walk");
             aiAnim.ResetTrigger("idle");
-            //aiAnim.SetTrigger("sprint");
+            aiAnim.SetTrigger("sprint");
             float distance = Vector3.Distance(player.position, ai.transform.position);
             if (distance <= catchDistance)
             {
                 player.gameObject.SetActive(false);
                 aiAnim.ResetTrigger("walk");
                 aiAnim.ResetTrigger("idle");
-                //aiAnim.ResetTrigger("sprint");
-                //aiAnim.SetTrigger("jumpscare");
+                aiAnim.ResetTrigger("sprint");
+                aiAnim.SetTrigger("jumpscare");
                 StartCoroutine(deathRoutine());
                 chasing = false;
             }
@@ -66,12 +66,12 @@ public class EnemyAI : MonoBehaviour
             dest = currentDest.position;
             ai.destination = dest;
             ai.speed = walkSpeed;
-            //aiAnim.ResetTrigger("sprint");
+            aiAnim.ResetTrigger("sprint");
             aiAnim.ResetTrigger("idle");
             aiAnim.SetTrigger("walk");
             if (ai.remainingDistance <= ai.stoppingDistance)
             {
-                //aiAnim.ResetTrigger("sprint");
+                aiAnim.ResetTrigger("sprint");
                 aiAnim.ResetTrigger("walk");
                 aiAnim.SetTrigger("idle");
                 ai.speed = 0;
