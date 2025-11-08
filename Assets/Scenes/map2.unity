@@ -34568,6 +34568,10 @@ PrefabInstance:
       value: model
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6311a3f5b9ca50d4883819f73c1f4e3e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6311a3f5b9ca50d4883819f73c1f4e3e, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -34579,6 +34583,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 519a4f127f474ca4a95da340f2afb22c, type: 2}
+    - target: {fileID: 4373755574485294491, guid: 6311a3f5b9ca50d4883819f73c1f4e3e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4373755574485294491, guid: 6311a3f5b9ca50d4883819f73c1f4e3e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 20
@@ -40871,6 +40879,11 @@ GameObject:
   - component: {fileID: 575865976}
   - component: {fileID: 575865978}
   - component: {fileID: 575865977}
+  - component: {fileID: 575865983}
+  - component: {fileID: 575865982}
+  - component: {fileID: 575865981}
+  - component: {fileID: 575865980}
+  - component: {fileID: 575865979}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -40952,6 +40965,128 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &575865979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974dab838594f7446b8737a7e49a3841, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shader: {fileID: 4800000, guid: 3a125a4ed231676438c97c8e6c32d9da, type: 3}
+  VHSClip: {fileID: 32900000, guid: 590d942a1b0cf9140afeffdd0d319642, type: 3}
+--- !u!328 &575865980
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 0}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 575865978}
+  m_TargetTexture: {fileID: 0}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 0
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 2
+  m_TargetAudioSources:
+  - {fileID: 0}
+  m_DirectAudioVolumes:
+  - 1
+  m_Url: 
+  m_EnabledAudioTracks: 01
+  m_DirectAudioMutes: 00
+  m_ControlledAudioTrackCount: 1
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 0
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
+--- !u!114 &575865981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e2a4358e02d4f30bac5028d43ad851, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  on: 1
+  thickDistort: 0.41
+  fineDistort: 0.1
+  material: {fileID: 2100000, guid: 0b2b1aef91c2345ab8d2fecf276fba3c, type: 2}
+--- !u!114 &575865982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d54c6bfda817a46eb9d976719fd25909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  on: 1
+  amount: 0.0028
+  speed: 0.32
+  material: {fileID: 2100000, guid: 668e4ca5bbe07424e90bffec7dd41598, type: 2}
+--- !u!114 &575865983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e5e2c741e414724bb82e6b18576760a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shader: {fileID: 4800000, guid: 739c6569a1eb0c448804a9e0e49f34b1, type: 3}
+  FilterQuality: 0
+  VideoMode: 0
+  DisplaySizeX: 960
+  DisplaySizeY: 480
+  StretchToDisplay: 0
+  AspectRatio: 1.25
+  EnableTVCurvature: 0
+  Curvature: 0
+  TVOverlay: {fileID: 2800000, guid: 983b4e2248d599443981d96b39576aeb, type: 3}
+  EnablePixelMask: 1
+  PixelMaskTexture: {fileID: 2800000, guid: 55b9f85457b9afc46834d927aa2e61cc, type: 3}
+  MaskRepeatX: 160
+  MaskRepeatY: 90
+  PixelMaskBrightness: 1.249
+  IQOffset: {x: 0, y: 0}
+  IQScale: {x: 1, y: 1}
+  RFNoise: 0.17
+  LumaSharpen: 3.52
+  QuantizeRGB: 0
+  RBits: 8
+  GBits: 8
+  BBits: 8
+  EnableBurstCountAnimation: 1
+  AntiFlicker: 0
+  EnableRollingFlicker: 1
+  RollingFlickerFactor: 0.095
+  RollingVSyncTime: 1.496
 --- !u!43 &576503938
 Mesh:
   m_ObjectHideFlags: 0
@@ -58000,6 +58135,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 9c1dc77dbc0f2ab429762fda3df1c2ca, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9c1dc77dbc0f2ab429762fda3df1c2ca, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9c1dc77dbc0f2ab429762fda3df1c2ca, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -89234,12 +89373,12 @@ MonoBehaviour:
   - {fileID: 37489603}
   aiAnim: {fileID: 838998399}
   walkSpeed: 2
-  chaseSpeed: 6
+  chaseSpeed: 4
   minIdleTime: 2
   maxIdleTime: 6
   idleTime: 0
-  sightDistance: 10
-  catchDistance: 3
+  sightDistance: 3
+  catchDistance: 1
   chaseTime: 0
   minChaseTime: 10
   maxChaseTime: 25
@@ -92688,7 +92827,7 @@ GameObject:
   - component: {fileID: 876629680}
   - component: {fileID: 876629682}
   - component: {fileID: 876629681}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: RockBig (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104815,7 +104954,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.13666667
+  m_VoxelSize: 0.11333334
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: f34eee4c157fb1e48a1f6f6b23dd5e59, type: 2}
   m_BuildHeightMesh: 0
@@ -122702,7 +122841,7 @@ GameObject:
   - component: {fileID: 1228453023}
   - component: {fileID: 1228453025}
   - component: {fileID: 1228453024}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: RockBig (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
