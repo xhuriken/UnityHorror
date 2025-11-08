@@ -20,11 +20,23 @@ public class EnemyAI : MonoBehaviour
     public Vector3 rayCastOffset;
     public string deathScene;
 
+    [Header("SoundFX")]
+    [SerializeField] AudioClip[] footSteps;
+    [SerializeField] AudioClip jumpScare;
+    private AudioSource _audioSource;
+
+    [Header("Proximity Sound")]
+    [SerializeField] AudioClip proximityLoop;    // le son qui tourne en boucle
+    [SerializeField] float proximityDistance = 10f; // distance d’activation
+    private bool isPlayingProximity = false;
+
     void Start()
     {
         walking = true;
         randNum = Random.Range(0, destinations.Count);
         currentDest = destinations[randNum];
+        _audioSource = GetComponent<AudioSource>();
+
     }
     void Update()
     {
@@ -57,6 +69,8 @@ public class EnemyAI : MonoBehaviour
                 aiAnim.ResetTrigger("idle");
                 aiAnim.ResetTrigger("sprint");
                 aiAnim.SetTrigger("jumpscare");
+                StopAllSounds();
+                PlayOneShotVar(jumpScare, 0.4f, new Vector2(0.95f, 1.0f));
                 StartCoroutine(deathRoutine());
                 chasing = false;
             }
@@ -80,6 +94,24 @@ public class EnemyAI : MonoBehaviour
                 walking = false;
             }
         }
+
+        
+        float playerDist = Vector3.Distance(player.position, transform.position);
+
+        if (playerDist <= proximityDistance && !isPlayingProximity)
+        {
+            _audioSource.clip = proximityLoop;
+            _audioSource.loop = true;
+            _audioSource.volume = 0.5f; 
+            _audioSource.Play();
+            isPlayingProximity = true;
+        }
+        else if (playerDist > proximityDistance && isPlayingProximity)
+        {
+            _audioSource.Stop();
+            isPlayingProximity = false;
+        }
+
     }
     IEnumerator stayIdle()
     {
@@ -103,4 +135,28 @@ public class EnemyAI : MonoBehaviour
         yield return new WaitForSeconds(jumpscareTime);
         SceneManager.LoadScene(deathScene);
     }
+
+    void PlayOneShotVar(AudioClip clip, float volume = 1f, Vector2? pitchRange = null)
+    {
+        if (_audioSource == null || clip == null) return;
+        float oldPitch = _audioSource.pitch;
+        if (pitchRange.HasValue)
+        {
+            var r = pitchRange.Value;
+            _audioSource.pitch = Random.Range(r.x, r.y);
+        }
+        _audioSource.PlayOneShot(clip, volume);
+        _audioSource.pitch = oldPitch;
+    }
+
+    void StopAllSounds()
+    {
+        AudioSource[] allSources = FindObjectsOfType<AudioSource>();
+
+        foreach (AudioSource src in allSources)
+        {
+            src.Stop();
+        }
+    }
+
 }

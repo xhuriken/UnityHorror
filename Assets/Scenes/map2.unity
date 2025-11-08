@@ -23440,7 +23440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ballPrefab: {fileID: 5492100939571849733, guid: 6ce622afdbf8ca04bacc80aa4ee26731, type: 3}
-  numberOfBalls: 3000
+  numberOfBalls: 1500
   spawnArea: {x: 11.11, y: 2.17, z: 5.03}
   spawnGradually: 1
   batchSize: 50
@@ -40884,6 +40884,8 @@ GameObject:
   - component: {fileID: 575865981}
   - component: {fileID: 575865980}
   - component: {fileID: 575865979}
+  - component: {fileID: 575865985}
+  - component: {fileID: 575865984}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -41087,6 +41089,85 @@ MonoBehaviour:
   EnableRollingFlicker: 1
   RollingFlickerFactor: 0.095
   RollingVSyncTime: 1.496
+--- !u!114 &575865984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeTrigger: {fileID: 1422741257}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 3
+  temporalAntialiasing:
+    jitterSpread: 0.508
+    sharpness: 1.66
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles:
+  - assemblyQualifiedName: RetroPostProcessEffect, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+--- !u!114 &575865985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575865975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sharedProfile: {fileID: 11400000, guid: b52db96569f08f04baf83968edc85d4b, type: 2}
+  isGlobal: 1
+  blendDistance: 0
+  weight: 1
+  priority: 0
 --- !u!43 &576503938
 Mesh:
   m_ObjectHideFlags: 0
@@ -44199,6 +44280,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 558436d419c6cc542b49f5395cc24b6e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 838998403}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 558436d419c6cc542b49f5395cc24b6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 838998404}
   m_SourcePrefab: {fileID: 100100000, guid: 558436d419c6cc542b49f5395cc24b6e, type: 3}
 --- !u!1 &615233122 stripped
 GameObject:
@@ -89389,6 +89473,13 @@ MonoBehaviour:
   destinationAmount: 11
   rayCastOffset: {x: 0, y: 0, z: 0}
   deathScene: map2
+  footSteps:
+  - {fileID: 8300000, guid: 065989785680a424e8d25c13ec1e8e6f, type: 3}
+  - {fileID: 8300000, guid: 4b56bc8430b103c44b61ce292c7ee424, type: 3}
+  - {fileID: 8300000, guid: 4b56bc8430b103c44b61ce292c7ee424, type: 3}
+  jumpScare: {fileID: 8300000, guid: 78c5ddbb0eabf1e44a35bc56ca01c82e, type: 3}
+  proximityLoop: {fileID: 8300000, guid: d2aaefea655759a46ae14e44fd7d9277, type: 3}
+  proximityDistance: 4
 --- !u!195 &838998401
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -89461,6 +89552,102 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!82 &838998404
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838998397}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.506
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &839463673
 GameObject:
   m_ObjectHideFlags: 0
@@ -131480,6 +131667,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1155e7658addf8f4f8378b541d6db416, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1422741257 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9113219643887854907, guid: 85043b75d658bc2459b83e28ff26b801, type: 3}
+  m_PrefabInstance: {fileID: 903973211}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1422978086 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -408661798880403092, guid: 9c1dc77dbc0f2ab429762fda3df1c2ca, type: 3}
@@ -181268,7 +181460,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.13666667
+  m_VoxelSize: 0.11333334
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
