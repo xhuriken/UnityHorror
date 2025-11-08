@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
-public class EnemyAI : MonoBehaviour
+public class enemyAI : MonoBehaviour
 {
     public NavMeshAgent ai;
     public List<Transform> destinations;
@@ -15,10 +15,10 @@ public class EnemyAI : MonoBehaviour
     public Transform player;
     Transform currentDest;
     Vector3 dest;
-    int randNum;
-    public int destinationAmount;
     public Vector3 rayCastOffset;
     public string deathScene;
+    public float aiDistance;
+    public GameObject hideText, stopHideText;
 
     [Header("SoundFX")]
     [SerializeField] AudioClip[] footSteps;
@@ -30,18 +30,18 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] float proximityDistance = 10f; // distance d’activation
     private bool isPlayingProximity = false;
 
+
     void Start()
     {
         walking = true;
-        randNum = Random.Range(0, destinations.Count);
-        currentDest = destinations[randNum];
+        currentDest = destinations[Random.Range(0, destinations.Count)];
         _audioSource = GetComponent<AudioSource>();
-
     }
     void Update()
     {
         Vector3 direction = (player.position - transform.position).normalized;
         RaycastHit hit;
+        aiDistance = Vector3.Distance(player.position, this.transform.position);
         if (Physics.Raycast(transform.position + rayCastOffset, direction, out hit, sightDistance))
         {
             if (hit.collider.gameObject.tag == "Player")
@@ -61,12 +61,13 @@ public class EnemyAI : MonoBehaviour
             aiAnim.ResetTrigger("walk");
             aiAnim.ResetTrigger("idle");
             aiAnim.SetTrigger("sprint");
-            float distance = Vector3.Distance(player.position, ai.transform.position);
-            if (distance <= catchDistance)
+            if (aiDistance <= catchDistance)
             {
                 player.gameObject.SetActive(false);
                 aiAnim.ResetTrigger("walk");
                 aiAnim.ResetTrigger("idle");
+                hideText.SetActive(false);
+                stopHideText.SetActive(false);
                 aiAnim.ResetTrigger("sprint");
                 aiAnim.SetTrigger("jumpscare");
                 StopAllSounds();
@@ -95,14 +96,14 @@ public class EnemyAI : MonoBehaviour
             }
         }
 
-        
+       
         float playerDist = Vector3.Distance(player.position, transform.position);
 
         if (playerDist <= proximityDistance && !isPlayingProximity)
         {
             _audioSource.clip = proximityLoop;
             _audioSource.loop = true;
-            _audioSource.volume = 0.5f; 
+            _audioSource.volume = 0.5f; // ajuste si besoin
             _audioSource.Play();
             isPlayingProximity = true;
         }
@@ -112,23 +113,28 @@ public class EnemyAI : MonoBehaviour
             isPlayingProximity = false;
         }
 
+
+
+    }
+    public void stopChase()
+    {
+        walking = true;
+        chasing = false;
+        StopCoroutine("chaseRoutine");
+        currentDest = destinations[Random.Range(0, destinations.Count)];
     }
     IEnumerator stayIdle()
     {
         idleTime = Random.Range(minIdleTime, maxIdleTime);
         yield return new WaitForSeconds(idleTime);
         walking = true;
-        randNum = Random.Range(0, destinations.Count);
-        currentDest = destinations[randNum];
+        currentDest = destinations[Random.Range(0, destinations.Count)];
     }
     IEnumerator chaseRoutine()
     {
         chaseTime = Random.Range(minChaseTime, maxChaseTime);
         yield return new WaitForSeconds(chaseTime);
-        walking = true;
-        chasing = false;
-        randNum = Random.Range(0, destinations.Count);
-        currentDest = destinations[randNum];
+        stopChase();
     }
     IEnumerator deathRoutine()
     {
@@ -158,5 +164,4 @@ public class EnemyAI : MonoBehaviour
             src.Stop();
         }
     }
-
 }
