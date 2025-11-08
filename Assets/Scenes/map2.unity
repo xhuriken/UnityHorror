@@ -89888,7 +89888,7 @@ MonoBehaviour:
   - {fileID: 37489603}
   aiAnim: {fileID: 838998399}
   walkSpeed: 2
-  chaseSpeed: 4
+  chaseSpeed: 3
   minIdleTime: 2
   maxIdleTime: 6
   idleTime: 0
@@ -89997,7 +89997,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.654
+  m_Volume: 0.873
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -95995,7 +95995,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4820627140497825401, guid: 85043b75d658bc2459b83e28ff26b801, type: 3}
       propertyPath: staminaMax
-      value: 10
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4820627140497825401, guid: 85043b75d658bc2459b83e28ff26b801, type: 3}
       propertyPath: staminaDrain

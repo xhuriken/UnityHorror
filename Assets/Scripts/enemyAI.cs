@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 public class enemyAI : MonoBehaviour
 {
@@ -26,16 +27,21 @@ public class enemyAI : MonoBehaviour
     private AudioSource _audioSource;
 
     [Header("Proximity Sound")]
-    [SerializeField] AudioClip proximityLoop;    // le son qui tourne en boucle
-    [SerializeField] float proximityDistance = 10f; // distance d’activation
+    [SerializeField] AudioClip proximityLoop;    
+    [SerializeField] float proximityDistance = 4f;
     private bool isPlayingProximity = false;
-
+    private AudioSource _proximitySource;
 
     void Start()
     {
         walking = true;
         currentDest = destinations[Random.Range(0, destinations.Count)];
         _audioSource = GetComponent<AudioSource>();
+      
+
+        _proximitySource = gameObject.AddComponent<AudioSource>();
+        _proximitySource.playOnAwake = false;
+        _proximitySource.loop = true;
     }
     void Update()
     {
@@ -70,7 +76,7 @@ public class enemyAI : MonoBehaviour
                 stopHideText.SetActive(false);
                 aiAnim.ResetTrigger("sprint");
                 aiAnim.SetTrigger("jumpscare");
-                StopAllSounds();
+                StopAllSounds(true);
                 PlayOneShotVar(jumpScare, 0.4f, new Vector2(0.95f, 1.0f));
                 StartCoroutine(deathRoutine());
                 chasing = false;
@@ -101,17 +107,19 @@ public class enemyAI : MonoBehaviour
 
         if (playerDist <= proximityDistance && !isPlayingProximity)
         {
-            _audioSource.clip = proximityLoop;
-            _audioSource.loop = true;
-            _audioSource.volume = 0.5f; // ajuste si besoin
-            _audioSource.Play();
+            _proximitySource.clip = proximityLoop;
+            _proximitySource.volume = 0f;
+            _proximitySource.Play();
+            _proximitySource.DOFade(0.5f, 1f); // fade in
             isPlayingProximity = true;
         }
         else if (playerDist > proximityDistance && isPlayingProximity)
         {
-            _audioSource.Stop();
+            _proximitySource.DOFade(0f, 1f).OnComplete(() => _proximitySource.Stop()); // fade out
             isPlayingProximity = false;
         }
+
+
 
 
 
@@ -144,24 +152,26 @@ public class enemyAI : MonoBehaviour
 
     void PlayOneShotVar(AudioClip clip, float volume = 1f, Vector2? pitchRange = null)
     {
-        if (_audioSource == null || clip == null) return;
-        float oldPitch = _audioSource.pitch;
-        if (pitchRange.HasValue)
-        {
-            var r = pitchRange.Value;
-            _audioSource.pitch = Random.Range(r.x, r.y);
-        }
+      
         _audioSource.PlayOneShot(clip, volume);
-        _audioSource.pitch = oldPitch;
+        _audioSource.pitch = 1;
     }
 
-    void StopAllSounds()
+    void StopAllSounds(bool fadeOut = false)
     {
         AudioSource[] allSources = FindObjectsOfType<AudioSource>();
 
         foreach (AudioSource src in allSources)
         {
-            src.Stop();
+          
+            if (src == _audioSource)
+                continue;
+
+            if (fadeOut)
+                src.DOFade(0f, 0.3f).OnComplete(() => src.Stop());
+            else
+                src.Stop();
         }
     }
+
 }
